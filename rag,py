@@ -1,0 +1,81 @@
+from sentence_transformers import SentenceTransformer    # For embedding
+import numpy as np                                       # Handleing vectored data
+import faiss                                             # FaceBook library for retrival
+import torch                                             # CPU/GPU compartibility
+from openai import OpenAI
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+
+if torch.cuda.is_available():
+    device = 0
+    print("Device set to GPU")
+else:
+    device = -1
+    print("Device set to CPU")
+
+with open("resume.text","r") as f1:
+    documents = f1.readlines()
+# documents = [
+#     "Paris has been the capital of France since 508 AD.",
+#     "The official language of France is French.",
+#     "France's currency is the Euro (€).",
+#     "France won the FIFA World Cup in 2018.",
+#     "The Eiffel Tower is located in Paris, France."
+# ]
+
+# Converts numberical text to vector
+embedder = SentenceTransformer('all-MiniLM-L6-v2')  # Loads a pre-trained embedding model
+
+
+def generation(prompt):
+    client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=f"{os.getenv("Maker")}",
+    )
+
+    completion = client.chat.completions.create(
+    extra_headers={
+        "HTTP-Referer": "<YOUR_SITE_URL>", # Optional. Site URL for rankings on openrouter.ai.
+        "X-Title": "<YOUR_SITE_NAME>", # Optional. Site title for rankings on openrouter.ai.
+    },
+    extra_body={},
+    model="tngtech/deepseek-r1t2-chimera:free",
+    messages=[
+        {
+        "role": "user",
+        "content": prompt
+        }
+    ]
+    )
+    print(completion.choices[0].message.content)
+
+embeddings = embedder.encode(documents)  # Convert documents to vectors
+index = faiss.IndexFlatL2(embeddings.shape[1])  # Creates a FAISS index for L2 distance
+index.add(np.array(embeddings).astype('float32'))  # Adds embeddings to the index
+
+
+def retrieve(query, k=2):
+    query_embedding = embedder.encode([query])  # Embed the user's query
+    _, indices = index.search(np.array(query_embedding).astype('float32'), k)  # Search FAISS
+    return [documents[i] for i in indices[0]]  # Return top-k matching documents
+
+def rag(query):
+    relevent = retrieve(query)
+    context = "\n".join(relevent)
+    print(context)
+    prompt = f"""Answer the question using ONLY the following context or else say INFO UNAVAILABLE:
+
+            Context:
+            {context}
+
+            Question: {query}
+            Answer (keep it 1 sentence if needed maximum 3 sentence is the limit): """
+
+    generation(prompt)
+
+while True:
+    query = input("Enter your query: ")
+
+    rag(query)

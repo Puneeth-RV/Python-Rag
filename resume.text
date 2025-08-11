@@ -1,0 +1,32 @@
+name = Puneeth R V
+contact info = 7975158524 | puneethprv7@gmail.com| Linkedin | GitHub
+Education
+MS. Ramaiah University of Applied Sciences Peenya, Bengaluru
+B. Tech in CSE : 9.4 CGPA 2023 – Present (Expected: 2027)
+Kendriya Vidyalaya AFS Yelahanka, Bengaluru
+12th PCMCs : 84% 2022 – 2023
+Experience
+Full Stack Web Developer Intern Aug. 2024 – Sep. 2024
+Apex Planet Pvt. Ltd. Bihar, Remote
+• Designed a responsive UI and implemented secure user authentication mechanisms.
+• Used MySQL to store and manage user and post data.
+• Integrated a public Joke API to display random jokes for better user engagement.
+• Version-controlled the project using Git and hosted the code on GitHub.
+Projects
+AI-Driven Question Paper Generator [GitHub] | Python, Django, PyMuPDF, python-docx Jun. 2025
+∗ Built a tool to generate question papers from user-defined subject, marks, and difficulty
+∗ Used Django for backend processing and HTML/CSS for the frontend interface
+∗ Integrated DeepSeek AI for question generation; supported optional PDF input via PyMuPDF
+∗ Exported final question papers as structured .docx files using python-docx, styled for academic formatting and
+printing
+Thought Sharing Platform [GitHub] | PHP, MySQL, HTML/CSS, XMAPP, Aug. 2024 – Sep. 2024
+∗ Built a full-stack web app for users to post, edit, and delete personal thoughts
+∗ Implemented user registration, login/logout, role-based dashboard, and full CRUD operations using PHP and
+MySQL
+∗ Integrated a Joke API with JavaScript to display dynamic jokes on the dashboard
+∗ Tested locally using XMAPP and hosted the source code on GitHub
+Technical Skills
+Languages and Web technologies: Java, Python, C/C++, Assembly, SQL, JavaScript, PHP, HTML/CSS
+Frameworks: Django
+Developer Tools: Git, VS Code, PyCharm, Eclipse, XMAPP
+Libraries and APIs: NumPy, Matplotlib, python-docx, PyMuPDF, Joke API, DeepSeek AI API
